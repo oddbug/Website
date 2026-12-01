@@ -19,10 +19,10 @@
     --paleyellow:   hsl(40 50 95);
     --lightyellow:  hsl(40 50 85);
     --yellow:       hsl(40 50 75);
-    
-    --palegreen:    hsl(100 20 95);
-    --lightgreen:   hsl(100 20 85);
-    --green:        hsl(100 20 75);
+
+    --palegreen:    hsl(55 30 95);
+    --lightgreen:   hsl(55 30 85);
+    --green:        hsl(55 30 75);
     
     --brown:        hsl(25 30 45);
     --darkbrown:    hsl(25 30 40);
@@ -57,6 +57,17 @@ hr {
 }
 img {
     filter: saturate(.5);
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+textarea {
+    background-color: var(--white);
+    border: 2px var(--lightgrey) solid;
+    border-radius: var(--borderRadiusSm);
+    padding: 5px;
+    font-size: 90%;
 }
 
 ::selection {
@@ -214,12 +225,25 @@ img {
         margin: 0 5px;
     }
 }
+.sidePages {
+    .container {
+        border: 2px var(--green) solid;
+        margin-inline: auto;
+    }
+}
 
 /* Other */
 
 .grid {
     display: grid;
     gap: 10px;
+}
+.flex {
+    display: flex;
+    gap: 10px;
+    & > p, & > ul, & > ol, & > details {
+        &:not(:last-child) { margin: 0 }
+    }
 }
 
 .box {
@@ -260,4 +284,13 @@ img {
         font-weight: bold;
         color: var(--red);
     }
+}
+
+img.left {
+    margin-right: 10px;
+    float: left;
+}
+img.right {
+    margin-left: 10px;
+    float: right;
 }

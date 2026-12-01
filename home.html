@@ -21,20 +21,16 @@
     <script>chattable.initialize({stylesheet: "chattable.css",});</script>
     
 <style>
-    #linkme .inner {
-        font-size: 90%;
-        text-align: center;
-        img { margin-bottom: -3px }
+    .left, .right {
+        & > *:not(:last-child) {
+            margin-bottom: 10px;
+        }
     }
     
-    .grid {
-        grid-template-columns: repeat(2, 1fr) 200px;
-        grid-template-rows: 210px 45px 439px;
-        grid-template-areas:
-            "welcome welcome uptodo"
-            "notice notice uptodo"
-            "chat currently cliques";
-        gap: 10px;
+    #linkme .inner {
+        font-size: 95%;
+        text-align: center;
+        img { margin: auto; }
     }
     
     #welcome {
@@ -44,15 +40,16 @@
         padding: 10px;
     }
     
-    
-    #chat {
-        border: 2px var(--peach) solid;
-        border-radius: var(--borderRadiusMd);
-        overflow: hidden;
-        iframe {
-            width: 100%;
-            height: 100%;
-        }
+    #uptodo svg {
+        background-color: var(--white);
+        border-radius: 2px;
+        width: 13px;
+        height: 13px;
+        margin: 2px 0 -2px;
+        color: var(--orange)
+    }
+    #todo {
+        height: 320px;
     }
     
     #currently {
@@ -71,23 +68,26 @@
         bottom: 3px; right: 10px;
     }
     
-    #uptodo svg {
-        background-color: var(--white);
-        border-radius: 2px;
-        width: 13px;
-        height: 13px;
-        margin: 2px 0 -2px;
-        color: var(--orange)
-    }
-    #todo {
-        height: calc(100% - 86px);
+    #chat {
+        border: 2px var(--peach) solid;
+        border-radius: var(--borderRadiusMd);
+        height: 300px;
+        overflow: hidden;
+        iframe {
+            width: 100%;
+            height: 100%;
+        }
     }
     
+    #joined .inner {
+        height: 200px;
+    }
     #joined ul {
         text-align: center;
+        img {display: inline}
     }
-    #joined .inner {
-        height: calc(100% - 24px);
+    #joined li {
+        
     }
     #text li {
         border: 2px var(--lightgrey) solid;
@@ -143,109 +143,114 @@
                 </div>
             </div>
         </aside>
-        <main>
-            <div class="grid">
-                <div id="welcome" style="grid-area: welcome">
+        <main class="flex">
+            <div class="left">
+                <div id="welcome">
                     <h1>Welcome</h1>
                     <p>Welcome to this personal website on the net, belonging to me, <b>Bianca</b>. I created it as a place to store all of my brain matter. Here you can find my writings, shrines, collections, things I've done, and my favorite things.</p>
                     <hr>
                     <p>Bievenue à ce siteweb personel sur le net, apartenant à moi, <b>Bianca</b>. Je l'avais crée comme un endroit pour contenir tout la matière de mon cerveau. Ici tu peux trouver mes écritures, sanctuaires, collections, des chose que j'ai fait, et mes choses préférées.</p>
                 </div>
-                <div class="notice" style="grid-area: notice"><p>Currently restructuring/redesigning a lot of things. Sorry if pages are super broken. Everything is work in progress.</p></div>
-                <div id="uptodo" class="box peach" style="grid-area: uptodo">
-                    <h4 class="head">Latest update <a href="rss.xml"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="M3.588 20.413Q3 19.825 3 19t.588-1.412T5 17t1.413.588T7 19t-.587 1.413T5 21t-1.412-.587M18.5 21q-.65 0-1.088-.475T16.9 19.4q-.275-2.425-1.312-4.537T12.9 11.1T9.138 8.413T4.6 7.1q-.65-.075-1.125-.512T3 5.5t.45-1.062t1.075-.363q3.075.275 5.763 1.563t4.737 3.337t3.338 4.738t1.562 5.762q.05.625-.363 1.075T18.5 21m-6 0q-.625 0-1.075-.437T10.85 19.5q-.225-1.225-.787-2.262T8.65 15.35t-1.888-1.412T4.5 13.15q-.625-.125-1.062-.575T3 11.5q0-.65.45-1.075t1.075-.325q1.825.25 3.413 1.063t2.837 2.062t2.063 2.838t1.062 3.412q.1.625-.325 1.075T12.5 21"/></svg></a></h4>
-                    <div class="inner">
-                        <div id="update"></div>
-                        <script>
-                            const latestUpdate = document.getElementById('update');
+                <div class="notice"><p>Currently restructuring/redesigning a lot of things. Sorry if pages are super broken. Everything is work in progress.</p></div>
+                <div class="flex">
+                    <div id="uptodo" class="box peach">
+                        <h3 class="head">Latest update <a href="rss.xml" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="M3.588 20.413Q3 19.825 3 19t.588-1.412T5 17t1.413.588T7 19t-.587 1.413T5 21t-1.412-.587M18.5 21q-.65 0-1.088-.475T16.9 19.4q-.275-2.425-1.312-4.537T12.9 11.1T9.138 8.413T4.6 7.1q-.65-.075-1.125-.512T3 5.5t.45-1.062t1.075-.363q3.075.275 5.763 1.563t4.737 3.337t3.338 4.738t1.562 5.762q.05.625-.363 1.075T18.5 21m-6 0q-.625 0-1.075-.437T10.85 19.5q-.225-1.225-.787-2.262T8.65 15.35t-1.888-1.412T4.5 13.15q-.625-.125-1.062-.575T3 11.5q0-.65.45-1.075t1.075-.325q1.825.25 3.413 1.063t2.837 2.062t2.063 2.838t1.062 3.412q.1.625-.325 1.075T12.5 21"/></svg></a></h3>
+                        <div class="inner">
+                            <div id="update"></div>
+                            <script>
+                                const latestUpdate = document.getElementById('update');
 
-                            fetch('scripts/updates.json')
+                                fetch('scripts/updates.json')
+                                .then(res => res.json())
+                                .then(update => {
+                                    latestUpdate.innerHTML = `
+                                        <a href="${update[0].link}">${update[0].title}</a> - ${update[0].date}<br>${update[0].desc}
+                                    `;
+                                });
+                            </script>
+                        </div>
+                        <h3 class="head">To-do</h3>
+                        <div id="todo" class="inner">
+                            <ul>
+                                <li>Bookmarks page</li>
+                                <li>Rewrite about site</li>
+                                <li>Layout script, line 83, make work with onclick</li>
+                                <li>Give percentages to header quotes</li>
+                                <li>Remake RSS feed</li>
+                                <li>Restructure folders</li>
+                            </ul>
+                            <h4>Chatbox</h4>
+                            <ul>
+                                <li>Fix the color of text input corners</li>
+                            </ul>
+
+                            <h4>Webmaster</h4>
+                            <ul>
+                                <li>Find my MBTI type by research</li>
+                            </ul>
+                            <h4>Writing</h4>
+                            <ul><li>New journal, transfer entries (even older ones)</li></ul>
+                            <h4>Documents</h4>
+                            <ul>
+                                <li>Coding cheat sheet</li>
+                                <li>Discord cheat sheet</li>
+                            </ul>
+                            <h4>Game guides</h4>
+                            <ul>
+                                <li>Rental</li>
+                                <li>Membrillo hid my socks</li>
+                                <li>Flesh, Blood, and Concrete</li>
+                            </ul>
+                            <h4>Shrines</h4>
+                            <ul>
+                                <li>Redo Genshin Impact</li>
+                                <li>Yunyun Syndrome shrine</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="currently" class="box peach">
+                        <div id="curDate"></div>
+                        <div id="curStatus"></div>
+                        <script>
+                            const curDate = document.getElementById('curDate');
+                            const curStatus = document.getElementById('curStatus');
+
+                            fetch('scripts/status.json')
                             .then(res => res.json())
-                            .then(update => {
-                                latestUpdate.innerHTML = `
-                                    <a href="${update[0].link}">${update[0].title}</a> - ${update[0].date}<br>${update[0].desc}
+                            .then(status => {
+                                curDate.innerHTML = `
+                                    <h3 class="head">What am I <a href="microblog.html">thinking</a>?</h3>
+                                    <span class="date">${status[0].date}</span>
+                                `;
+                                curStatus.innerHTML = `
+                                    <div class="inner">${status[0].text}</div>
                                 `;
                             });
                         </script>
-                    </div>
-                    <h4 class="head">To-do</h4>
-                    <div id="todo" class="inner">
-                        <ul>
-                            <li>Bookmarks page</li>
-                            <li>Rewrite about site</li>
-                            <li>Layout script, line 83, make work with onclick</li>
-                            <li>Give percentages to header quotes</li>
-                            <li>Remake RSS feed</li>
-                            <li>Restructure folders</li>
-                        </ul>
-                        <h4>Chatbox</h4>
-                        <ul>
-                            <li>Fix the color of text input corners</li>
-                        </ul>
-
-                        <h4>Webmaster</h4>
-                        <ul>
-                            <li>Find my MBTI type by research</li>
-                        </ul>
-                        <h4>Writing</h4>
-                        <ul><li>New journal, transfer entries (even older ones)</li></ul>
-                        <h4>Documents</h4>
-                        <ul>
-                            <li>Coding cheat sheet</li>
-                            <li>Discord cheat sheet</li>
-                        </ul>
-                        <h4>Game guides</h4>
-                        <ul>
-                            <li>Rental</li>
-                            <li>Membrillo hid my socks</li>
-                            <li>Flesh, Blood, and Concrete</li>
-                        </ul>
-                        <h4>Shrines</h4>
-                        <ul>
-                            <li>Redo Genshin Impact</li>
-                            <li>Yunyun Syndrome shrine</li>
-                        </ul>
+                        <h3 class="head">Currently I am...</h3>
+                        <div class="inner">
+                            <ul class="nolist">
+                                <li>Feeling: Inspired</li>
+                                <li>Listening: Yaelokre</li>
+                                <li>Playing: Persona 5 Royal</li>
+                                <li>Watching: Youtube</li>
+                                <li>Reading: Nothing</li>
+                                <li>Learning: Using hsl colors</li>
+                                <li>Eating: Breakfast sandwich</li>
+                                <li>Drinking: Orange juice</li>
+                            </ul>
+                        </div>
+                        <h3 class="head">Latest in my brain</h3>
+                        <iframe src="https://www.youtube.com/embed/Yps5mIC022Y" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                 </div>
-                <div id="chat" style="grid-area: chat">
+            </div>
+            <div class="right">
+                <div id="chat">
                     <iframe id="chattable" src="https://iframe.chat/embed?chat=14836092"></iframe>
                 </div>
-                <div id="currently" class="box peach">
-                    <div id="curDate"></div>
-                    <div id="curStatus"></div>
-                    <script>
-                        const curDate = document.getElementById('curDate');
-                        const curStatus = document.getElementById('curStatus');
-
-                        fetch('scripts/status.json')
-                        .then(res => res.json())
-                        .then(status => {
-                            curDate.innerHTML = `
-                                <h3 class="head">What am I <a href="microblog.html">thinking</a>?</h3>
-                                <span class="date">${status[0].date}</span>
-                            `;
-                            curStatus.innerHTML = `
-                                <div class="inner">${status[0].text}</div>
-                            `;
-                        });
-                    </script>
-                    <h3 class="head">Currently I am...</h3>
-                    <div class="inner">
-                        <ul class="nolist">
-                            <li>Feeling: Inspired</li>
-                            <li>Listening: Yaelokre</li>
-                            <li>Playing: Persona 5 Royal</li>
-                            <li>Watching: Youtube</li>
-                            <li>Reading: Nothing</li>
-                            <li>Learning: Using hsl colors</li>
-                            <li>Eating: Breakfast sandwich</li>
-                            <li>Drinking: Orange juice</li>
-                        </ul>
-                    </div>
-                    <h3 class="head">Latest in my brain</h3>
-                    <iframe src="https://www.youtube.com/embed/Yps5mIC022Y" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-                <div id="joined" class="box peach" style="grid-area: cliques">
+                
+                <div id="joined" class="box peach">
                     <h3 class="head">Joined</h3>
                     <div class="inner">
                         <ul class="nolist">

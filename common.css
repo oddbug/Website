@@ -5,10 +5,7 @@
     text-wrap: pretty;
 }
 button, input, textarea {
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    text-shadow: inherit;
+    font: inherit;
     color: inherit;
 }
 h1, h2, h3, h4 {
@@ -37,6 +34,10 @@ code {
     border-radius: 3px;
     padding: 2px 5px;
     font-size: .9rem;
+}
+img, video {
+    max-width: 100%;
+    display: block;
 }
 iframe {
     border: none;
