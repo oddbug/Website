@@ -154,12 +154,10 @@ textarea {
     aside {
         border-width: 0 0 2px 2px;
         border-bottom-left-radius: var(--borderRadiusMd);
-        padding: 10px 
+        padding: 10px;
+        & > *:not(:last-child) { margin-bottom: 10px }
     }
     
-    nav:not(:last-child) {
-        margin-bottom: 10px;
-    }
     nav h3 {
         background:
             repeating-linear-gradient(to right,

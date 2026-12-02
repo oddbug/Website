@@ -19,12 +19,18 @@
     <!-- Chattable -->
     <script src="https://iframe.chat/scripts/main.min.js"></script>
     <script>chattable.initialize({stylesheet: "chattable.css",});</script>
+    <!-- Find something better -->
+    <script src="https://u.widget.st/ar.js"></script>
     
 <style>
     .left, .right {
         & > *:not(:last-child) {
             margin-bottom: 10px;
         }
+    }
+    
+    #stats {
+        padding: 5px;
     }
     
     #linkme .inner {
@@ -128,6 +134,22 @@
 <body class="mainPages">
     <div class="container">
         <aside><nav></nav>
+            <div id="stats" class="box peach">
+                <ul class="nolist">
+                    <li>Creation: 11/05/24</li>
+                    <li>Last updated: <span id="commitDate"></span><span id="shortHash"></span><span id="commitLink"></span></li>
+                    <script>
+                      fetch('https://api.github.com/repos/oddbug/Website/commits?per_page=1')
+                          .then(res => res.json())
+                          .then(res => {
+                              let sha = res[0].sha;
+                              let authorDate = new Date(res[0].commit.author.date);
+                              document.getElementById('commitDate').innerText = authorDate.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit' });
+                          });
+                    </script>
+                    <li><ws-widget type="hc" iid="9615"></ws-widget></li>
+                </ul>
+            </div>
             <div id="linkme" class="box peach">
                 <h3 class="head">Interested?</h3>
                 <div class="inner">
@@ -241,7 +263,7 @@
                             </ul>
                         </div>
                         <h3 class="head">Latest in my brain</h3>
-                        <iframe src="https://www.youtube.com/embed/Yps5mIC022Y" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <iframe src="https://www.youtube.com/embed/DiTo6yeIFbA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
@@ -293,7 +315,7 @@
                                 <div class="zatoring-title">
                                     <a href="https://nogood-angel.nekoweb.org/zatoring/index.html">Z.A.T.O.ring</a>
                                 </div>
-                                <img src="zatoring/icon.png">
+                                <img src="zatoring/icon.png" alt="Z.A.T.O. webring icon">
                                 <div class="zatoring-links">
                                     <a href="https://nogood-angel.moe/zatoring/index.html?action=previous">&larr; prev</a>
                                     <a href="https://nogood-angel.moe/zatoring/index.html?action=random">random</a>
@@ -301,11 +323,11 @@
                                 </div>
                             </div>
                             <div id="we_bring">
-                                <script type="text/javascript" src="https://brooklynights.nekoweb.org/we_bring/onionring-variables.js"></script>
-                                <script type="text/javascript" src="https://brooklynights.nekoweb.org/we_bring/onionring-widget.js"></script>
+                                <script src="https://brooklynights.nekoweb.org/we_bring/onionring-variables.js"></script>
+                                <script src="https://brooklynights.nekoweb.org/we_bring/onionring-widget.js"></script>
                             </div>
                             <div id="IDOLRING_WIDGET">
-                                <link rel="stylesheet" href="https://idolring.nekoweb.org/idolring.css" />
+                                <link rel="stylesheet" href="https://idolring.nekoweb.org/idolring.css">
                                 <script src="https://idolring.nekoweb.org/scripts/white.js"></script>
                                 <script>
                                     document.getElementById("idol_description").innerHTML =
@@ -318,9 +340,9 @@
                             </div>
                             <div id="chuuniring">
                                 <a href="https://supernw095.nekoweb.org/chuuniring" target="_blank">
-                                    <img width="160px" src="https://supernw095.nekoweb.org/chuuniring/chuuniring-title.webp" alt="Chuuniring">
+                                    <img width="160" src="https://supernw095.nekoweb.org/chuuniring/chuuniring-title.webp" alt="Chuuniring">
                                 </a>
-                                <img height="100px" src="assets/joined/chuuniring.png">
+                                <img height="100" src="assets/joined/chuuniring.png" alt="Kaido chuuniring icon">
                                 <div>
                                     <a href="https://supernw095.nekoweb.org/chuuniring?action=previous">🠜 prev</a>
                                     <a href="https://supernw095.nekoweb.org/chuuniring?action=random">random</a>
