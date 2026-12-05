@@ -2,69 +2,55 @@
 <html lang="en">
 <head>
     <title>Journal</title>
-    <meta name="description" content="An angel's personal website where I do anything I want.">
+    <meta property="og:title" content="Nebula | Journal">
+    <meta property="og:description" content="Writing things that come to mind.">
+    <meta property="og:url" content="https://nogood-angel.moe/journal.html">
+    <meta name="theme-color" content="#e0a2b7">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
-    
-    <meta property="og:title" content="Nebula">
-    <meta property="og:description" content="My journal.">
-    <!--<meta property="og:image" content="">-->
-    <meta property="og:url" content="https://nogood-angel.moe/journal.html">
-    
-    <link rel="stylesheet" href="common.css">
-</head>
+    <link rel="icon" href="/assets/favicon.webp">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/style.css">
     
 <style>
+    * {
+        scrollbar-color: var(--pink) transparent;
+    }
     body {
         background-color: lavender;
-        font-family: monospace;
-        font-weight: normal;
-        color: var(--darkpink);
         image-rendering: pixelated;
         overflow: hidden;
+    }
+    h2 {
+        border-bottom: 2px var(--brown) solid;
+        width: fit-content;
+        margin: 0 auto 10px;
+        padding: 0 10px;
+        font-style: italic;
+    }
+    h2::after {
+        display: none;
     }
     .container {
         background-color: white;
         background-clip: padding-box;
         border: 30px transparent solid;
-        border-image: url(images/journal/border1.png) 24.5 round;
+        border-image: url(assets/journal/border1.png) 24.5 round;
         border-image-width: 44px;
         width: 900px;
         margin: 30px auto;
         display: flex;
     }
-    aside {width: 250px;}
-    main {
-        background-color: var(--palepink);
-        background-image:
-            repeating-linear-gradient(
-                transparent,
-                transparent 16px,
-                rgba(255, 255, 255, 0.2) 16px,
-                rgba(255, 255, 255, 0.2) 34px),
-            repeating-linear-gradient(90deg,
-                transparent,
-                transparent 16px,
-                rgba(255,255,255,0.4) 16px,
-                rgba(255,255,255,0.4) 34px
-            );
-        border-left: 2px #ee94a6 solid;
-        width: 600px;
-    }
-
+    
     /* LEFT */
 
     aside {
+        width: 250px;
+        padding: 10px;
         position: relative;
     }
-    aside h2 {
-        border-bottom: 2px var(--darkpink) solid;
-        width: fit-content;
-        margin: 10px auto;
-        padding: 0 10px;
-        line-height: 20px;
-        font-style: italic;
-    }
+    
+    
 
     #calendar {
         width: 197px;
@@ -113,12 +99,29 @@
 
     /* MAIN */
 
-    main {padding: 20px 40px;}
+    main {
+        background-color: var(--palepink);
+        background-image:
+            repeating-linear-gradient(
+                transparent,
+                transparent 16px,
+                rgba(255, 255, 255, 0.2) 16px,
+                rgba(255, 255, 255, 0.2) 34px),
+            repeating-linear-gradient(90deg,
+                transparent,
+                transparent 16px,
+                rgba(255,255,255,0.4) 16px,
+                rgba(255,255,255,0.4) 34px
+            );
+        border-left: 2px #ee94a6 solid;
+        width: 600px;
+        padding: 20px 40px;
+    }
     .inner {
         background-color: white;
         background-clip: padding-box;
         border: 12px transparent solid;
-        border-image: url(images/journal/border2.png) 11 round;
+        border-image: url(assets/journal/border2.png) 11 round;
         scrollbar-width: thin;
         scrollbar-color: var(--pink) transparent;
     }
@@ -127,25 +130,27 @@
         height: 500px;
         padding: 10px 25px;
         overflow-y: auto;
-        &:not(:first-child) {display: none}
+        &:not(:first-child) {
+            display: none
+        }
     }
-    .page p {text-indent: 15px;}
-    .info {margin-bottom: 10px;text-align: center;}
-    .info h2 {
-        border-bottom: 2px var(--darkpink) solid;
-        width: fit-content;
-        margin: 0 auto 2px;
-        padding: 0 10px;
-        font-style: italic;
+    .page p {
+        text-indent: 15px;
     }
-    .info span {opacity: 0.7}
+    .info {
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .info span {
+        opacity: 0.7
+    }
     
     .left {
-        margin: 0 10px 10px 0;
+        margin-right: 10px;
         float: left;
     }
     .right {
-        margin: 0 0 10px 10px;
+        margin-left: 10px;
         float: right;
     }
     
@@ -168,6 +173,7 @@
         }
     }
 </style>
+</head>
 
 <body>
     <div class="container">
@@ -267,24 +273,35 @@
 
                 renderCalendar();
             </script>
-            <img id="madoka" src="images/journal/madoka.webp">
+            <img id="madoka" src="assets/journal/madoka.webp">
         </aside>
         <main>
             <div class="inner">
+                <!--<div id="i261103" class="page">
+                    <div class="info">
+                        <h2>Computer chip</h2>
+                        <span>November 3, 2026</span>
+                    </div>
+                    <p>Recently, the stuff I bought from <a href="https://www.instagram.com/iewaaaaaaa/">iewa</a>'s store arrived. One of the things I got is this Lain keychain which also has a little computer chip attached to it. Now that it was in my hands, I looked closer at the chip. I began to get curious as to what it is specifically. What is it called? What is it used for? I briefly wondered if it was even an actual chip or just a sort of imitation made for this keychain. So I began investigating.</p>
+                    <p>First I went back to the store page thinking there'd be information where details of the product are written out. What is written is "a little green chip reference to psyche chip she's given." Okay, so it's a reference to the psyche chip. That's cool, but not what I was looking for. Something that doesn't matter: the chip in the store image looks possibly like the same type of chip but a different model. I could look for this one too.</p>
+                    <img style="width:170px" class="right" src="assets/journal/chip2.jpg">
+                    <p>I looked back at the one I have. Inspecting it closely, I could see that it had the same intricate little bits like the real things. I can tell because I did open my old laptop before so I've personally seen how small things are in there. Anyway, I searched for any writing on it like a model name or anything like that. I could only find the little text with each hole or slot. I believed this would be on other types of chips and so it wouldn't really narrow down my search very much. Then I noticed the bigger metal part on top. It looked to be the shape of my old samsung chargers. I didn't know what those were called though, it was easier to look up. It's called a Micro-USB (Type B) and when I looked at the pictures, I could tell I was on the right track.</p>
+                    <p>Searching "micro usb chip", I found this image. It looks like the exact one I've been looking for. The page title where the image is from says "Inrico USB interface chip is compatible with the T526, T192, and T199 models." Saving those model names to research later, I figured I should try to search "Inrico usb chip"</p>
+                </div>-->
                 <div id="i260903" class="page">
                     <div class="info">
                         <h2>Futile attempts at salvation</h2>
                         <span>September 3, 2026</span>
                     </div>
-                    <p>"I went to the fair hoping to meet anyone, I didn't encounter even a single familiar person. Not even anyone I dislike or don't care about. Not even family members, other than direct ones I went with. I seemingly have been transported into a universe where anyone in my real life I have any connection to doesn't exist. They still have a presence online to keep up the illusion but they aren't really the people I knew, only pixels" - 30/08/26</p>
+                    <p>"I went to the air hoping to meet anyone, I didn't encounter even a single familiar person. Not even anyone I dislike or don't care about. Not even family members, other than direct ones I went with. I seemingly have been transported into a universe where anyone in my real life I have any connection to doesn't exist. They still have a presence online to keep up the illusion but they aren't really the people I knew, only pixels" - 30/08/26</p>
                     <p>I got a new laptop. It is because the one I've had for five years is breaking down. The battery is deffinitely dying, it died instantly one time when I uplugged it at at 100%. It crashes so much when I move and looks all glitchy (I have been told just now that it could be loose RAM, I will try that when I am home tonight.)</p>
                     <p>I wanted to write about it. I remembered when things will say they got new tech and "expect better quality content." Can't really say that because my quality has always be the best I can, didn't need better tech for that! The only thing better will be for me when working on my site because I will no longer lose progress so much. Actually I just had the thought that quality for you could be better specifically when I write like this and suddenly my laptop crashes and all my writing is gone and I have to rewrite it from memory, it wasn't as good at the original text.</p>
                     <p>babyzai</p>
                     <div id="grid">
-                        <img src="images/journal/babyzai1.webp">
-                        <img src="images/journal/babyzai2.webp">
-                        <img src="images/journal/babyzai3.png">
-                        <img src="images/journal/babyzai4.webp">
+                        <img src="assets/journal/babyzai1.webp">
+                        <img src="assets/journal/babyzai2.webp">
+                        <img src="assets/journal/babyzai3.png">
+                        <img src="assets/journal/babyzai4.webp">
                     </div>
                 </div>
                 <div id="i260818" class="page">
@@ -298,8 +315,8 @@
                     <p>Now a few days ago, I woke up from a dream where I wore a light purple colored long sleeve nightgown, frilly at the bottom of the robe/skirt(?), end of the sleeve, and the collar parts. It was comfortable nightwear that looked like a pretty dress. Now I want to try on something like that. I'm thinking maybe going to a thrift store someday and looking for any. Thrift stores can have good things for cheap, it's a good start.</p>
                     <p>I thought about it before. I never cared about how I looked or just despised how I looked until I cut my hair shorter with bangs and suddenly I'm interested in fashions and want to dress up to look cool or cute.</p>
                     <div id="images">
-                        <img src="images/journal/fashion1.webp">
-                        <img src="images/journal/fashion2.webp">
+                        <img src="assets/journal/fashion1.webp">
+                        <img src="assets/journal/fashion2.webp">
                     </div>
                 </div>
                 <div id="i260627" class="page">
@@ -323,25 +340,25 @@
                     <p>I am writing this entry on my new computer! I got it mainly for video games. I have a gaming laptop, that's what I've been using this whole time but it's getting old. It can't really handle AAA games which is what I want to play (Cyberpunk, GTA, and RDR2 specifically.) I did play GTA5 on it before but the fan got so loud that it scared me so I never played that big of games on it again, except for Genshin Impact obviously.</p>
                     <p>Since my computer arrived today, I set it up and got on Genshin Impact to see how well it runs. It runs amazing even on the high graphics settings. Everything is so pretty too, I took pictures of visual effects that are new to me because I couldn't see them on medium graphics settings. It's so cool I get to see it high quality now. It was already so pretty with just medium graphics and now even more so. There are things I didn't screenshot because it was moving or I couldn't. The omni die in the TCG when you roll are actually colorful and the color moves around (Yes I did play the probably not hard on recources card game in the middle of trying out my powerful computer's capabilities, I just wanted to play it.) Columbina has pretty effects in her sleeping idle animation and the ring behind her after her burst that I couldn't see before. And here's what I took pictures of.</p>
                     <div style="height:305px;display:flex">
-                        <img src="images/journal/highShowcase01.webp">
-                        <img src="images/journal/highShowcase02.webp">
+                        <img src="assets/journal/highShowcase01.webp">
+                        <img src="assets/journal/highShowcase02.webp">
                     </div>
                     <p>These ghosts/spirits have more effects, like how it's more detailed and dithered. On my laptop, it was not dithered like that and a texture more solid.</p>
-                    <img src="images/journal/highShowcase03.webp">
+                    <img src="assets/journal/highShowcase03.webp">
                     <p>Barely visible in this photo because it couldn't capture the movement but the ring behind her back is more glowy.</p>
-                    <img src="images/journal/highShowcase04.webp">
+                    <img src="assets/journal/highShowcase04.webp">
                     <p>More subtle effects I didn't see before.</p>
-                    <img src="images/journal/highShowcase05.webp">
+                    <img src="assets/journal/highShowcase05.webp">
                     <p>Lumi reflects in the water. I couldn't get a better photo because Lumi kept moving away from on top of the water.</p>
-                    <img src="images/journal/highShowcase06.webp">
+                    <img src="assets/journal/highShowcase06.webp">
                     <p>This is the view on top of one of the towers in the Temple of Space. This one is just higher quality image than I could take before. I just wanted to see it because I like this view.</p>
-                    <img src="images/journal/highShowcase07.webp">
+                    <img src="assets/journal/highShowcase07.webp">
                     <p>The floor is reflective.</p>
-                    <img src="images/journal/highShowcase08.webp">
+                    <img src="assets/journal/highShowcase08.webp">
                     <p>The purple item is radient.</p>
-                    <img src="images/journal/highShowcase09.webp">
+                    <img src="assets/journal/highShowcase09.webp">
                     <p>Focus on the peach colored parts of her clothes, specefically her cuff to the left which is the most visible of what I tried to picture. It looks better when it's moving but I was fascinated by the lighting.</p>
-                    <img src="images/journal/highShowcase10.webp">
+                    <img src="assets/journal/highShowcase10.webp">
                     <p>The water has more visible ripples like real water.</p>
                     <p>I'm still going to use my laptop just as much as before of course. It still runs completely fine, just has been crashing weird a lot when it gets moved in certain ways. It's a laptop so of course it won't be used for the biggest games, it's compact so the powerful components get hot fast. When my little brother found out I was going to get a new computer, he asked me for my old one. I said no I'm still going to use it. I'm going to use the two computers for two different purposes, one mainly for gaming and one for everything else. I don't remember the conversation anymore but it felt like using two computers for two different purposes is a non-existent concept to him which was funny.</p>
                 </div>
@@ -351,7 +368,7 @@
                         <span>June 7, 2026</span>
                     </div>
                     <p>I was going to go to my favorite restaurant today, then I was going to go to the store and I would've bought ramune and stuff, and I would've written about it for this entry. I thought I set my alarm, I'm 100% sure I did because I remember it. I guess I did that thing where I turn my alarm off while still asleep so I didn't wake up from it. It was too late so we're going next weekend instead.</p>
-                    <img width="140px" class="right" src="images/journal/cake.webp">
+                    <img width="140px" class="right" src="assets/journal/cake.webp">
                     <p style="padding-bottom:54px">Anyway my cake. It's storebought McCain chocolate cake because it's my favorite. I forgot to take a picture before I started eating.</p>
                     <p>The unfortunate thing of having my birthday if I really don't want to be getting older is that I need to update my age on things or else I'd be lying. Fortunately, I just don't care anymore.</p>
                 </div>
@@ -373,7 +390,7 @@
                     <h3 style="color:var(--red)">Backrooms movie, spoiler alert!</h3>
                     <p>Before the day even started, it wasn't good. I was barely able to sleep because I was in pain. When arriving at the theater, all the store signs were drippy like everything is old and decrepit. It's because of all the rain but everything around looked dry so I was like what the hell. When I tried to go put butter on my popcorn, I hit it on the counter by accident and spilled some. When I bought a ticket, on my own for the first time so I panicked. Then even though the seats were a bit over half taken, there was still a set of good seats right in the middle which is my favorite spot. While the ads were playing and I was waiting for the movie to start, I was listening to my own music. Once In A Lifetime by Talking Heads played which felt connected when I heard Mary ask Clark "How did you get here?" while showing him driving a (not large) automobile.</p>
                     <p>After Mari woke up tied to the chair in the kitchen, Clark explained to her that the Backrooms is a space that tries to recreate the memories of the people that enter it. He then wanted to redo that therapy excercise. He asked the woman still-life to turn the light off but she didn't listen to him. He laughs and says he's been trying that with her for a while now and goes to do it himself. I noticed her head lowers in the moment he passes in front of her. In this whole sequence, we see again how he's verbally abuses to Barbara who used to be his wife before she kicked him out of his house. It's the moment when he went to turn off the light that I realized something about the whole movie and honestly cried a bit. It's childhood trauma. Just before, there was a sequence going down and down from the indoour of Mari's house from when she was a kid and kept inside by her mother who I believe must've suffered from dementia, schizophrenia, or some other mental illness that causes delusion. As it went lower and lower, the room became more and more empty and unstructured. It's like as you forget more and more. So that and the childhood trauma, the sort of warped still-lifes, it's all distorted memomries of childhood trauma. I'm terrible at explaining, I know. But Clark reminded me of my dad in that moment.</p>
-                    <img style="width:150px;margin:0 0 5px 5px;float:right;" src="images/journal/winnieThePooh.jpg">
+                    <img style="width:150px;margin:0 0 5px 5px;float:right;" src="assets/journal/winnieThePooh.jpg">
                     <p>It's my memory of my childhood bedroom, specifically of it when I was young, since I still live in here. I remember it as much bigger, a bed with red metal frame at the end. There was a tall (for the height I was) little white shelf with a door type. I had this Whinnie the Pooh rug but I only remember it because I found it again a while ago. I am sure my room was very empty but my memory of it is more empty than I think it was.</p>
                 </div>
                 <div id="i260522" class="page">
