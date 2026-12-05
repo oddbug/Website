@@ -159,6 +159,7 @@ const navigationEl = `
         <h3>Writings</h3>
         <ul>
             <li><a href="${nesting}/journal.html">Journal</a></li>
+            <li><a href="${nesting}/recipes.html">Recipes</a></li>
             <li><a href="${nesting}/docs/index.html">Documentation</a></li>
         </ul>
         <h3 class="devide">Shrines</h3>

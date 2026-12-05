@@ -1,5 +1,11 @@
 [
     {
+        "title": "Recipes",
+        "link": "/recipes.html",
+        "date": "05/12/22",
+        "desc": "But only one right now. Buldak"
+    },
+    {
         "title": "Body doc",
         "link": "/docs/body/index.html",
         "date": "22/11/26",
