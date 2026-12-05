@@ -4,11 +4,18 @@
         <description>An angel's personal website where I do anything I want.</description>
         <link>https://nogood-angel.moe</link>
         <item>
+            <title>Recipes</title>
+            <description>But only one right now. Buldak</description>
+            <link>https://nogood-angel.moe/recipes.html</link>
+            <guid>post20</guid>
+            <pubDate>Sat 05 December 2026, 4:52:00 -0400</pubDate>
+        </item>
+        <item>
             <title>Body documentation</title>
             <description>Added video: STRANGE ÆONS on Grave Robbing For Morons</description>
             <link>https://nogood-angel.moe/docs/body/index.html</link>
             <guid>post19</guid>
-            <pubDate>Sun 22 September 2026, 3:00:00 -0400</pubDate>
+            <pubDate>Sun 22 November 2026, 3:00:00 -0400</pubDate>
         </item>
         <item>
             <title>Microblog</title>

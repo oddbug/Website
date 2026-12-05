@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Nebula</title>
+    <meta property="og:title" content="Nebula | Homepage">
+    <meta property="og:description" content="An angel's personal website where I do anything I want.">
+    <meta property="og:url" content="https://nogood-angel.moe/home.html">
+    <meta name="theme-color" content="#e0a2b7">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="icon" href="/assets/favicon.webp">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Tabs -->
+    <script>
+        function openCity(evt, cityName) {
+          const cities = document.querySelectorAll(".tabs");
+          const tablinks = document.querySelectorAll(".tablink");
+
+          cities.forEach(city => {
+            city.style.display = "none";
+          });
+
+          tablinks.forEach(tablink => {
+            tablink.classList.remove("selected");
+          });
+
+          document.getElementById(cityName).style.display = "block";
+          evt.currentTarget.classList.add("selected");
+        }
+    </script>
+    
+<style>
+    ul, ol {
+        li:not(:last-child) {
+            margin-bottom: 5px;
+        }
+    }
+    .container {
+        max-width: 800px;
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        grid-template-areas: "header header" "aside main";
+    }
+    header .line {
+        background: linear-gradient(to right, transparent, var(--green) 180px, transparent);
+        height: 1px;
+    }
+    aside {
+        border-right: 2px var(--green) solid;
+        padding: 10px;
+    }
+    nav {
+        display: flex;
+        flex-direction: column;
+        a { text-decoration: underline }
+    }
+    nav .selected {
+        color: var(--green);
+    }
+    main {
+        padding: 10px;
+    }
+</style>
+</head>
+    
+<body class="sidePages">
+    <div class="container">
+        <header style="grid-area: header">
+            <h1>Recipes</h1>
+            <div class="line"></div>
+        </header>
+        <aside style="grid-area: aside">
+            <h2>Directory</h2>
+            <nav>
+                <a onclick="openCity(event, 'home')" class="tablink">Home</a>
+                <a onclick="openCity(event, 'buldak')" class="tablink">Buldak</a>
+            </nav>
+        </aside>
+        <main style="grid-area: main">
+            <div id="home" class="tabs" style="display: none">
+                <h2>Home</h2>
+                <p>I decided to write this because I am going to give Buldak noodles as part of my gift for a Christmas gift exchange with my own instructions of how I cook it so she can try it.</p>
+                <p>If instructions might be oddly specific or unnecessary, it's how I do it.</p>
+            </div>
+            <div id="buldak" class="tabs" style="display: none">
+                <h2>Buldak</h2>
+                <p>My favorite flavor is Carbanara and my second favorite is Creamy Carbanara. They taste about the same, except Creamy Carbanara tastes a bit creamy of course.</p>
+                <ul>
+                    Ingredients
+                    <li>The stuff in the Buldak package</li>
+                    <li>(Optional) Shredded cheese of the flavor you like, I preffer with Mozzarella</li>
+                </ul>
+                <ol>
+                    Steps:
+                    <li>Put water in a pot to boil, enough water to cover the noodles if laid flat</li>
+                    <li>When it boils, turn down to temperature halfway and add the noodles. Leave them to cook for 3 minutes max. Stir occasionally to flip it over and help the noodles seperate.</li>
+                    <li>When it's done cooking, turn the stove off. Before draining all the water out, pour a tiny little bit in your bowl. Then you can drain the water and put the noodles in the bowl.</li>
+                    <li>Add the flavor packets. The spicy one doesn't need to be more than you can handle but it should be in there since it's part of the flovor.</li>
+                    <li>(Optional) One  little handful of shredded cheese. (I would say handful but my hands are small.)</li>
+                    <li>Mix well until the noodles are all the same color throughout. Try not to let the cheese all stick together.</li>
+                </ol>
+                <p>Done!</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
