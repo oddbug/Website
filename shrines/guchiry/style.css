@@ -14,6 +14,20 @@ section {
 section h1 {
     margin-bottom: 10px;
 }
+.videos {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    iframe {
+        width: 300px;
+        aspect-ratio: 16/9;
+    }
+}
+
+p:not(:last-child) {
+    margin-bottom: 10px;
+}
 
 #adg {
     background-image: url(abnormalitydancingirl.jpg);
