@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Nebula</title>
+    <meta property="og:title" content="Nebula | Homepage">
+    <meta property="og:description" content="An angel's personal website where I do anything I want.">
+    <meta property="og:url" content="https://nogood-angel.moe/home.html">
+    <meta name="theme-color" content="#e0a2b7">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <link rel="icon" href="/assets/favicon.webp">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/style.css">
+    <!-- Tooltip -->
+    <script src="/scripts/tooltip.js"></script>
+    <script src="/scripts/jquery.style-my-tooltips.js"></script>
+    <script>(function($){$(document).ready(function(){$("[title]").style_my_tooltips({ tip_follows_cursor:true,tip_delay_time:0,tip_fade_speed:0,attribute:"title"});});})(jQuery);</script>
+
+<style>
+    .container {
+        background-color: var(--paleblue);
+        border: 2px var(--blue) solid;
+        border-radius: var(--borderRadiusMd);
+        max-width: 600px;
+        margin: auto;
+        padding: 10px;
+    }
+    #updatesList li {
+        background-color: var(--paleyellow);
+        border: 2px var(--yellow) solid;
+        border-radius: var(--borderRadiusSm);
+        padding: 5px;
+        &:not(:last-child) { margin-bottom: 10px }
+        div { margin-bottom: 2px }
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <ul id="updatesList" class="nolist"></ul>
+        <script>
+            // Tutorial https://www.youtube.com/watch?v=eS-FVnhjvEQ
+            fetch("scripts/updates.json")
+
+            .then(function(responce){
+                return responce.json();
+            })
+            .then(function(updates){
+                let placeholder = document.querySelector("#updatesList");
+                let out = "";
+                for(let log of updates){
+                    out += `
+                        <li>
+                            <div><a href="${log.link}">${log.title}</a> - ${log.date}</div>
+                            ${log.desc}
+                        </li>
+                    `;
+                }
+                placeholder.innerHTML = out;
+            })
+        </script>
+    </div>
+</body>
+</html>
