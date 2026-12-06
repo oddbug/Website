@@ -4,6 +4,10 @@
     scrollbar-width: thin;
 }
 :root {
+    --palepink:     hsl(5 50 95);
+    --lightpink:    hsl(5 50 85);
+    --pink:         hsl(5 50 75);
+    
     --palepeach:    hsl(10 50 95);
     --lightpeach:   hsl(10 50 85);
     --peach:        hsl(10 50 75);
@@ -24,7 +28,13 @@
     --lightgreen:   hsl(55 30 85);
     --green:        hsl(55 30 75);
     
-    --brown:        hsl(25 30 45);
+    --paleblue:     hsl(205 20 95);
+    --lightblue:    hsl(205 20 85);
+    --blue:         hsl(205 20 75);
+    
+    --palebrown:    hsl(25 30 75);
+    --lightbrown:   hsl(25 30 65);
+    --brown:        hsl(25 30 55);
     --darkbrown:    hsl(25 30 40);
     
     --white:        hsl(55 30 97);
