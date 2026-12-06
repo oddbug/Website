@@ -1,8 +1,14 @@
 [
     {
+        "title": "Body doc",
+        "link": "/docs/body/index.html",
+        "date": "06/12/26",
+        "desc": "Changed category name to just STRANGE ÆONS and added another of their videos"
+    },
+    {
         "title": "Recipes",
         "link": "/recipes.html",
-        "date": "05/12/22",
+        "date": "05/12/26",
         "desc": "But only one right now. Buldak"
     },
     {
