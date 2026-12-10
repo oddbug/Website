@@ -12,13 +12,12 @@ body {
     background: var(--peach);
     border-width: 2px 0;
     width: 100%;
-    padding: 7px;
+    padding: 2px 10px;
     font-family: inherit;
     font-size: 20px;
     font-weight: bold;
     text-align: left;
     color: white;
-    justify-content: center;
     a {
         font-size: 0;
     }
