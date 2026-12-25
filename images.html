@@ -9,17 +9,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <link rel="icon" type="image/x-icon" href="assets/favicon.webp">
-    <link rel="stylesheet" href="common.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/common.css">
+    <link rel="stylesheet" href="/style.css">
     <script src="scripts/layout.js"></script>
     <script src="scripts/tooltip.js"></script>
     <script src="scripts/jquery.style-my-tooltips.js"></script>
     <script>(function($){$(document).ready(function(){$("[title]").style_my_tooltips({ tip_follows_cursor:true,tip_delay_time:0,tip_fade_speed:0,attribute:"title"});});})(jQuery);</script>
-</head>
-    
+
 <style>
     .grid {
-        height: 0;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         align-items: center;
@@ -29,10 +27,11 @@
         }
     }
 </style>
+</head>
     
 <body class="mainPages">
     <div class="container">
-        <aside></aside>
+        <aside><nav></nav></aside>
         <main>
             <h1>Image collection</h1>
             <div class="grid">
